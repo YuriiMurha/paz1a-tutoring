@@ -319,12 +319,12 @@ Every method below **returns** something and leaves the original String unchange
 
 ### 4.1 Looking at the string
 
-| method | example | result | notes |
-|---|---|---|---|
-| `length()` | `s.length()` | `12` | the space and the comma count |
-| `charAt(i)` | `s.charAt(4)`, `s.charAt(12)` | `'o'`, **exception** | the last index is `length() - 1` |
-| `isEmpty()` | `"".isEmpty()`, `" ".isEmpty()` | `true`, `false` | length is 0 |
-| `isBlank()` | `"  ".isBlank()` | `true` | empty or only whitespace (Java 11+) |
+| method      | example                         | result               | notes                               |
+| ----------- | ------------------------------- | -------------------- | ----------------------------------- |
+| `length()`  | `s.length()`                    | `12`                 | the space and the comma count       |
+| `charAt(i)` | `s.charAt(4)`, `s.charAt(12)`   | `'o'`, **exception** | the last index is `length() - 1`    |
+| `isEmpty()` | `"".isEmpty()`, `" ".isEmpty()` | `true`, `false`      | length is 0                         |
+| `isBlank()` | `"  ".isBlank()`                | `true`               | empty or only whitespace (Java 11+) |
 
 ### 4.2 Searching
 
@@ -436,15 +436,15 @@ empty string separately (no `{""}`), then `split(" +")`.
 
 ### 4.7 Converting
 
-| method | example | result |
-|---|---|---|
-| `toCharArray()` | `"abc".toCharArray()` | `{'a', 'b', 'c'}`: a **new** array, changing it does not change the String |
-| `new String(chars)` / `String.valueOf(chars)` | `new String(new char[]{'h', 'i'})` | `"hi"` |
-| `new String(chars, offset, count)` | `new String(chars, 1, 2)` with `{'a','b','c','d'}` | `"bc"` |
-| `String.valueOf(x)` | `String.valueOf(3.0)`, `String.valueOf(true)` | `"3.0"`, `"true"` |
-| `Integer.parseInt(s)` | `Integer.parseInt("-42")`, `Integer.parseInt("+7")` | `-42`, `7` |
-| `Double.parseDouble(s)` | `Double.parseDouble("2.5")` | `2.5` |
-| `Integer.toString(n)`, `Integer.toBinaryString(n)` | `Integer.toBinaryString(10)` | `"1010"` |
+| method                                             | example                                                   | result                                                                     |
+| -------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `toCharArray()`                                    | `"abc".toCharArray()`                                     | `{'a', 'b', 'c'}`: a **new** array, changing it does not change the String |
+| `new String(chars)` / `String.valueOf(chars)`      | `new String(new char[]{'h', 'i'})`                        | `"hi"`                                                                     |
+| `new String(chars, offset, count)`                 | `new String(chars, 1, 2)` with `{'a','b','c','d'}`        | `"bc"`                                                                     |
+| `String.valueOf(x)`                                | `String.valueOf(3.0)`, `String.valueOf(true)`             | `"3.0"`, `"true"`                                                          |
+| `Integer.parseInt(s)`                              | `Integer.parseInt("-42")`, `Integer.parseInt("+7")`       | `-42`, `7`                                                                 |
+| `Double.parseDouble(s)`                            | `Double.parseDouble("2.5")`                               | `2.5`                                                                      |
+| `Integer.toString(n)`, `Integer.toBinaryString(n)` | `Integer.toBinaryString(10)`, `Integer.toBinaryString(5)` | `"1010"`, `"101"`                                                          |
 
 `Integer.parseInt` throws a `NumberFormatException` for anything that is not exactly a number: `"12a"`, `""`,
 `" 42"` (yes, the space!), and numbers too big for an `int` such as `"3000000000"`.
