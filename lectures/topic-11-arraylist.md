@@ -10,7 +10,8 @@ interfaces, `LinkedList`, `equals` and `hashCode`, sets and maps.
 **You need:** loops (topic 03), arrays (05), objects (07), references (08), inheritance and `Object` (09), and Strings
 with `equals` ([strings lecture](topic-11-strings.md)).
 **Practise with:** recap 11 `ListBasics` (warm-up), then exercise 11 `Playlist` + `Song` (harder).
-**Picture:** [diagram 11 · ArrayList](../diagrams/README.md#11--arraylist--collections) shows a list in memory.
+**Pictures:** every section below opens with its own lecture picture, made to explain that section at the
+board; [diagram 11 · ArrayList](../diagrams/README.md#11--arraylist--collections) sums the topic up on one page.
 **Stuck on an exercise?** The [ArrayList guide](../diagrams/topic-11-lists-guide.md) has step-by-step hints.
 
 **How to read this:** type the small examples into IntelliJ (a `main` method) or into *jshell* (it comes with the
@@ -38,6 +39,8 @@ is wrong, you have just found something worth learning.
 ---
 
 ## 1. Why arrays are not enough
+
+![Lecture picture for sections 1-2: the fixed array, ArrayList growing, a list in memory, array vs ArrayList](../diagrams/11-lecture-01-array-to-arraylist.png)
 
 ```java
 String[] guests = new String[3];   // room for exactly 3 names, forever
@@ -150,6 +153,8 @@ list.add("x");                             // this is how a list grows
 
 ## 3. The methods, one group at a time
 
+![Lecture picture for section 3: add/get/set, shifting, searching with equals, copies and read-only lists](../diagrams/11-lecture-03-methods.png)
+
 Assume `List<String> names = new ArrayList<>(List.of("Eva", "Jan", "Ola"));` before each line.
 
 ### 3.1 The basics: `add`, `get`, `set`, `size`
@@ -237,6 +242,8 @@ List<Integer> mine = new ArrayList<>(List.of(3, 1, 2));   // the usual fix: copy
 ---
 
 ## 4. Primitive values in a list: wrapper classes and autoboxing
+
+![Lecture picture for section 4: int vs Integer, autoboxing, and the four traps](../diagrams/11-lecture-04-wrappers.png)
 
 ### 4.1 Wrapper classes
 
@@ -336,6 +343,8 @@ Converting an `int[]` to a `List<Integer>` (or back) means writing the loop your
 
 ## 5. Walking a list, and changing it while you walk
 
+![Lecture picture for section 5: three ways to walk, and why removing while walking goes wrong](../diagrams/11-lecture-05-walking.png)
+
 ### 5.1 Three ways to walk
 
 ```java
@@ -430,6 +439,8 @@ Later you will meet `numbers.removeIf(n -> n % 2 == 0)`, which does all of this 
 
 ## 6. Lists of objects: arrows, HAS-A and copies
 
+![Lecture picture for section 6: arrows to objects, aliases and copies, HAS-A, a leaking getter](../diagrams/11-lecture-06-objects.png)
+
 ### 6.1 A list holds arrows
 
 ```java
@@ -499,6 +510,8 @@ also copies every element (a **deep** copy, as in exercise 08).
 ---
 
 ## 7. `equals` and `hashCode`: when are two objects "the same"?
+
+![Lecture picture for section 7: equals step by step, and how hashCode picks a bucket](../diagrams/11-lecture-07-equals-hashcode.png)
 
 ### 7.1 `equals` from `Object` is `==`
 
@@ -595,6 +608,8 @@ both. In exercise 11, write them yourself first, so you know what the generated 
 
 ## 8. `List`, `ArrayList`, `LinkedList`: interfaces
 
+![Lecture picture for section 8: the List contract, ArrayList vs LinkedList in memory and in speed](../diagrams/11-lecture-08-list-linkedlist.png)
+
 ### 8.1 An interface is a contract
 
 An **interface** is a named list of method headers without bodies: a promise of *what* an object can do, not *how*.
@@ -652,6 +667,8 @@ when the inner array must grow, and on average it is instant.)
 ---
 
 ## 9. Sets and maps
+
+![Lecture picture for sections 9-10: sets, maps, a frequency table, the family tree, Collections](../diagrams/11-lecture-09-sets-maps.png)
 
 The rest of lecture 11 introduces two more kinds of collections. The exercises use them only a little (`HashSet`
 in a test, `HashMap` in `songsPerArtist`), but you should know what they are for.
@@ -784,6 +801,8 @@ cost and why they work.
 ---
 
 ## 11. Problem-solving patterns, with worked examples
+
+![Lecture picture for section 11: the problem-solving patterns, each traced on its example](../diagrams/11-lecture-11-patterns.png)
 
 Almost every list task is built from a handful of patterns. Each one below is shown with a complete, worked example.
 **None of these examples is an exercise**, but every exercise uses one or more of the patterns, so make sure you

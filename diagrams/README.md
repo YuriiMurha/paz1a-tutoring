@@ -206,6 +206,17 @@ The [strings lecture](../lectures/topic-11-strings.md) explains everything in th
 The [ArrayList lecture](../lectures/topic-11-arraylist.md) explains everything in this picture in depth, plus
 `LinkedList`, interfaces, `equals`/`hashCode` and the `Collections` algorithms.
 
+**Lecture pictures**, one per lecture section (each also opens its section in the lecture):
+[§1-2 from array to ArrayList](11-lecture-01-array-to-arraylist.png) ·
+[§3 the methods](11-lecture-03-methods.png) ·
+[§4 wrappers and autoboxing](11-lecture-04-wrappers.png) ·
+[§5 walking a list](11-lecture-05-walking.png) ·
+[§6 lists of objects](11-lecture-06-objects.png) ·
+[§7 equals and hashCode](11-lecture-07-equals-hashcode.png) ·
+[§8 List, ArrayList, LinkedList](11-lecture-08-list-linkedlist.png) ·
+[§9-10 sets, maps, Collections](11-lecture-09-sets-maps.png) ·
+[§11 problem-solving patterns](11-lecture-11-patterns.png)
+
 **Check yourself**
 1. In section A the inner array has 5 cells. Why is `nums.size()` 3, and why does `nums.get(3)` throw although
    cell `[3]` exists?
