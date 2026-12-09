@@ -5,6 +5,9 @@ It gives you pictures, steps and hints, **not finished code**: you still write e
 behind every hint are explained in the [strings lecture](../lectures/topic-11-strings.md); the section numbers below
 (like *lecture 4.3*) point into it.
 
+The ArrayList half of topic 11 (`ListBasics`, `Playlist`, `Song`) has its own
+[ArrayList guide](topic-11-lists-guide.md).
+
 **How to use it:** do one method at a time. Look at its card in the picture, follow the steps, write the code, then
 run that method's tests. Only when they are green, move on.
 

@@ -1052,4 +1052,4 @@ Optional challenges for when exercise 11 is green. No tests: make up your own ex
 
 **Next step:** do recap 11 (`StringBasics`), then exercise 11 (`StringPuzzles`). The
 [topic 11 guide](../diagrams/topic-11-guide.md) walks you through every method with hints, without giving away the
-code.
+code. After that, the second half of topic 11 is the [ArrayList lecture](topic-11-arraylist.md).

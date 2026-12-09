@@ -4,8 +4,10 @@ A practice project for **PAZ1a** at UPJŠ. Each exercise is a Java class whose m
 (look for `// TODO: Implement this`), plus a JUnit 5 test class that tells you when your solution works.
 
 **Stuck on a concept?** The [diagrams](diagrams/README.md) show each topic as a picture of what happens in memory,
-and every topic has a step-by-step guide for its exercises (hints, not answers). Topic 11 also has a full
-[lecture on strings](lectures/topic-11-strings.md): every method, the traps, and patterns for harder puzzles.
+and every topic has a step-by-step guide for its exercises (hints, not answers). Topic 11 also has two full
+lectures: [strings](lectures/topic-11-strings.md) (every method, the traps, and patterns for harder puzzles) and
+[ArrayList and the collections](lectures/topic-11-arraylist.md) (lists, wrapper classes, removing while you walk,
+`equals`/`hashCode`, sets and maps).
 
 **Recap exercises** are warm-ups for every topic (package `sk.upjs.paz1a.tutoring.recap`):
 
@@ -21,7 +23,7 @@ and every topic has a step-by-step guide for its exercises (hints, not answers).
 | 08 | References & pass-by-value | `exercise08/Point`, `exercise08/PointTools` | `PointToolsTest` |
 | 09 | Inheritance & dynamic dispatch | `exercise09/Shape`, `Circle`, `Square`, `RightTriangle`, `ShapeTools` | `ShapesTest` |
 | 10 | Recursion & linked lists | `exercise10/RecursionBasics` (uses `Node`) | `RecursionBasicsTest` |
-| 11 | Strings | `exercise11/StringBasics` | `StringBasicsTest` |
+| 11 | Strings & ArrayList | `exercise11/StringBasics`, `exercise11/ListBasics` | `StringBasicsTest`, `ListBasicsTest` |
 
 **Main exercises** are the harder tasks for topics 05–11 (package `sk.upjs.paz1a.tutoring`):
 
@@ -33,7 +35,7 @@ and every topic has a step-by-step guide for its exercises (hints, not answers).
 | 08 | References & objects | `exercise08/Player`, `exercise08/TeamRoster` | `TeamRosterTest` |
 | 09 | Inheritance & polymorphism | `exercise09/Device`, `Light`, `Thermostat`, `SmartHomeHub` | `SmartHomeTest` |
 | 10 | Recursion | `exercise10/RecursiveUtils` | `RecursiveUtilsTest` |
-| 11 | String puzzles | `exercise11/StringPuzzles` | `StringPuzzlesTest` |
+| 11 | String puzzles & a playlist | `exercise11/StringPuzzles`; `exercise11/Song`, `exercise11/Playlist` | `StringPuzzlesTest`, `PlaylistTest` |
 
 ## 1. Open the project in IntelliJ IDEA
 
@@ -66,7 +68,8 @@ No Maven installed? Use the included Maven Wrapper the same way: `.\mvnw.cmd tes
 ## 3. Work through the exercises
 
 Go topic by topic. Topics 01–04 have only a recap; for 05–11 do the **recap first** as a warm-up, then the
-**main exercise** with the same number. For each exercise:
+**main exercise** with the same number. Topic 11 has two halves, each with its own recap and main exercise:
+strings (`StringBasics` → `StringPuzzles`), then ArrayList (`ListBasics` → `Song` + `Playlist`). For each exercise:
 
 1. Read the class. The Javadoc above each method says exactly what to return and which inputs to reject.
 2. Run its test class and read the failure messages.
@@ -74,7 +77,9 @@ Go topic by topic. Topics 01–04 have only a recap; for 05–11 do the **recap 
 4. When the whole test class is green, move on to the next exercise.
 
 Ground rules: don't edit the tests, don't change method signatures, and write your own loops for the
-array exercises (no `java.util.Arrays`, no streams). Exercise 11 uses nothing from `java.util` at all.
+array exercises (no `java.util.Arrays`, no streams). `StringPuzzles` uses nothing from `java.util` at all. The
+ArrayList half of topic 11 is all about `java.util`, but there too you write the loops yourself: no streams, no
+lambdas (`->`), no `removeIf`.
 
 | Exercise | What to watch out for |
 |----------|-----------------------|
@@ -90,6 +95,7 @@ array exercises (no `java.util.Arrays`, no streams). Exercise 11 uses nothing fr
 | **Recap 09** shapes | Write `area()`/`perimeter()` in each subclass and `isLargerThan` once in `Shape`. `ShapeTools` uses only the `Shape` type, so no `instanceof`. |
 | **Recap 10** `RecursionBasics` | A list is `null` or a node followed by a shorter list: base case `head == null`, recursive step on `head.getNext()`. No loops. |
 | **Recap 11** `StringBasics` | Compare Strings with `equals`, never `==`. `toUpperCase()` and friends return a *new* String, so keep the result. `substring(begin, end)` excludes `end`. `"".split(...)` gives one empty piece. Build long text with a `StringBuilder`: a test times `numberList`. |
+| **Recap 11** `ListBasics` | `list.size()`, not `length`. A `List<Integer>` holds boxes: they can be `null`, and `==` between two of them compares arrows (fails above 127), so use `equals`. `remove(7)` with an int removes **index** 7. Never remove inside a for-each, and not in a forward index loop either: walk backwards or use an `Iterator`. |
 | **05** `ArrayStats` | Input checks are already written, so read them. Beware of integer division (`5 / 2 == 2`) and `int` overflow when summing. `filterPositive` needs two passes: count first, then copy. |
 | **06** `MatrixOps` | `matrix.length` is the number of rows, `matrix[0].length` the number of columns. This time **you** write the input checks (see `@throws`). |
 | **07** `BankAccount` | Fields stay `private`, and the balance changes only through `deposit`/`withdraw`. `toString()` must match IntelliJ's **Code → Generate → toString()** output. |
@@ -97,6 +103,7 @@ array exercises (no `java.util.Arrays`, no streams). Exercise 11 uses nothing fr
 | **09** smart home | Subclasses call `super(id)` and use `getId()`/`isOn()`, because `Device`'s fields are private. `SmartHomeHub` must work for every `Device`, so no `instanceof`. |
 | **10** `RecursiveUtils` | Write the base case first, then the recursive step. Loops are forbidden, and a test checks for them. |
 | **11** `StringPuzzles` | Ten puzzles from (\*) to (\*\*\*). Only `String`, `StringBuilder`, `Character` and arrays, and a test checks for that. Counting arrays (`int[26]`), a `char[]` stack and your own number parsing are the tools. Write helper methods. |
+| **11** `Song`, `Playlist` | The playlist HAS a private `List<Song>`. `getSongs()` returns a **copy**, never the field itself. Write `Song.equals(Object)` and `hashCode` before `addUnique`: `contains` asks `equals`. `removeArtist` is the "remove while walking" problem again. In `songsPerArtist`, `map.get` returns `null` for a new artist. |
 
 ## Troubleshooting
 
@@ -104,4 +111,4 @@ array exercises (no `java.util.Arrays`, no streams). Exercise 11 uses nothing fr
 |---------|-----|
 | `release version 17 not supported` | Maven is running on an older Java. Point `JAVA_HOME` (terminal) or the project SDK (IntelliJ) to JDK 17+. |
 | `package org.junit.jupiter.api does not exist` | Maven tool window → **Reload All Maven Projects**. |
-| `solvedWithoutLoops` or `solvedWithStringsCharsAndArraysOnly` fails with *Cannot find …java* | Run the tests from the project folder (IntelliJ and Maven do that by default). |
+| `solvedWithoutLoops`, `solvedWithStringsCharsAndArraysOnly` or `solvedWithYourOwnLoops` fails with *Cannot find …java* | Run the tests from the project folder (IntelliJ and Maven do that by default). |

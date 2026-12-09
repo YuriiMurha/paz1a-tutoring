@@ -25,6 +25,7 @@ Every diagram uses the same colours:
 | 09 | [Inheritance & dynamic dispatch](#09--inheritance--dynamic-dispatch) | recap shapes; smart home | [topic 09 guide](topic-09-guide.md) |
 | 10 | [Recursion & linked structures](#10--recursion--linked-structures) | recap `RecursionBasics`; `RecursiveUtils` | [topic 10 guide](topic-10-guide.md) |
 | 11 | [Strings](#11--strings) | recap `StringBasics`; `StringPuzzles` | [topic 11 guide](topic-11-guide.md) + [lecture](../lectures/topic-11-strings.md) |
+| 11 | [ArrayList & collections](#11--arraylist--collections) | recap `ListBasics`; `Song`, `Playlist` | [ArrayList guide](topic-11-lists-guide.md) + [lecture](../lectures/topic-11-arraylist.md) |
 
 (Before the `;` = recap exercise, after it = main exercise.)
 
@@ -197,4 +198,34 @@ The [strings lecture](../lectures/topic-11-strings.md) explains everything in th
 2. `false` (two different objects) and `true` (the same characters). Use `equals` for Strings.
 3. `"HELLO"`: indexes 0 to 4, because 5 is not included. 5 - 0 = 5 characters.
 4. `9`. It prints `195`: two chars add up as numbers (97 + 98) before anything is printed.
+</details>
+
+## 11 · ArrayList & collections
+![ArrayList: size and capacity, shifting, autoboxing traps, removing while walking, List / Set / Map](11-arraylist.png)
+
+The [ArrayList lecture](../lectures/topic-11-arraylist.md) explains everything in this picture in depth, plus
+`LinkedList`, interfaces, `equals`/`hashCode` and the `Collections` algorithms.
+
+**Check yourself**
+1. In section A the inner array has 5 cells. Why is `nums.size()` 3, and why does `nums.get(3)` throw although
+   cell `[3]` exists?
+2. In section B, at which index is `"Cy"` right after `names.add(1, "Zoe")`? What does `names.remove(1)` return?
+3. In section C, `nums` is `[10, 20, 1]`. What do `nums.remove(1)` and `nums.remove(Integer.valueOf(1))` remove?
+   Why is `a == b` true for 127 but `c == d` false for 1000?
+4. In section D the forward loop leaves `[4, 5]`. Why is the 4 never checked? Name two loops that get it right.
+5. In section E, what does `set.add("b")` return, and how do you look at every element of a set without `get(i)`?
+   What happens on `m.get('z') + 1`?
+
+<details><summary>Answers</summary>
+
+1. `size` counts only the cells in use (the elements you added); the two free cells are room to grow. `get(3)` asks
+   for a 4th element, which the list does not have → `IndexOutOfBoundsException`.
+2. At index 3: inserting at 1 moved `"Bo"` and `"Cy"` one place right. `remove(1)` returns `"Zoe"`, the removed element.
+3. `remove(1)` with an int removes **index** 1 (the 20) → `[10, 1]`. `remove(Integer.valueOf(1))` removes the
+   **value** 1 → `[10, 20]`. Java keeps one shared `Integer` per value from -128 to 127, so `a` and `b` point to the
+   same box; 1000 gets two different boxes, and `==` compares arrows. Use `equals`.
+4. Removing index 0 moved the 4 into index 0, then `i++` jumped to index 1. Walk **backwards** (from the last index
+   to 0), or walk with an **`Iterator`** and call `it.remove()`. (Or collect first, remove after the loop.)
+5. `false`: `"b"` is already in the set, nothing changes. Walk a set with a for-each loop. `m.get('z')` is `null`
+   (no such key), and `null + 1` unboxes `null` → `NullPointerException`.
 </details>
